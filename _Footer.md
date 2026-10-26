@@ -1,0 +1,1 @@
+OSM Traffic Zone Inspector · [Repository](https://github.com/WizoneDE/osm-zone-traffic) · [Releases](https://github.com/WizoneDE/osm-zone-traffic/releases) · [Issues](https://github.com/WizoneDE/osm-zone-traffic/issues) · Code: MIT · Motorway signs: public domain · Belgian region borders: © OpenStreetMap contributors, ODbL
