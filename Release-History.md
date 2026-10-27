@@ -4,6 +4,15 @@
 
 Full notes and downloads: [Releases](https://github.com/WizoneDE/osm-zone-traffic/releases).
 
+## 0.2.0 (2026-10-27)
+
+Code cleanup, no change in behaviour.
+
+- Sign artwork and Belgian region borders moved from `content.js` into `generated/*.js`
+  ([Development](Development#generated-files)).
+- The map script is split into readable sections; unused code removed.
+- Checked with ESLint in addition to the tests and `tsc`.
+
 ## 0.1.0 (2026-10-26)
 
 First version.

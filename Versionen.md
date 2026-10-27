@@ -4,6 +4,15 @@
 
 Vollständige Texte und Downloads: [Releases](https://github.com/WizoneDE/osm-zone-traffic/releases).
 
+## 0.2.0 (2026-10-27)
+
+Aufräumen im Code, keine Änderung im Verhalten.
+
+- Verkehrszeichen und belgische Regionsgrenzen aus `content.js` in `generated/*.js`
+  verschoben ([Entwicklung](Entwicklung#erzeugte-dateien)).
+- Das Kartenskript ist in lesbare Abschnitte geteilt; ungenutzter Code entfernt.
+- Zusätzlich zu Tests und `tsc` mit ESLint geprüft.
+
 ## 0.1.0 (2026-10-26)
 
 Erste Version.

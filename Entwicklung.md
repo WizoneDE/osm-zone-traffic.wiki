@@ -11,6 +11,7 @@
 | `bridge.js` | Isolierte Welt: liest `chrome.storage`, schickt Einstellungen und Tabellen an das Kartenskript |
 | `content.js` | Seitenwelt: Regeln, Länderbestimmung, Färbung, Symbole, Panel, Tag-Textbox |
 | `popup.html`, `popup.js` | Das Einstellungs-Popup |
+| `generated/signs.js`, `generated/regions.js` | Verkehrszeichen und belgische Regionsgrenzen, von den Build-Skripten geschrieben, vor `content.js` geladen |
 | `dev/test.js` | Tests für Regeln, Tag-Text und Geografie |
 | `dev/signs/` | Autobahnschilder (Wikimedia Commons, gemeinfrei) und eigene neutrale Symbole |
 | `dev/icon/` | Quelle des Symbolleisten-Icons |
@@ -26,15 +27,20 @@ node --check content.js
 ```
 
 Zusätzlich werden die Skripte mit `tsc --checkJs --strict` geprüft
-(`--lib es2022,dom,dom.iterable`).
+(`--target es2022 --lib es2022,dom,dom.iterable`) und mit ESLint 9 (ohne Prettier: die
+dichten Tabellen bleiben, wie sie sind).
 
-## Erzeugte Blöcke in content.js
+## Erzeugte Dateien
 
-- **Verkehrszeichen** – nach Änderungen an `dev/signs/*.svg`: `node dev/build-signs.js`.
+- **Verkehrszeichen** – nach Änderungen an `dev/signs/*.svg`: `node dev/build-signs.js`
+  schreibt `generated/signs.js`.
 - **Belgische Regionsgrenzen** – `node dev/build-regions.js` holt Flandern (Relation 53134)
   und Brüssel-Hauptstadt (54094) über die Overpass-API, vereinfacht sie auf 20 m und
-  schreibt sie in `content.js` (© OpenStreetMap-Mitwirkende, ODbL). Eine gespeicherte
-  Overpass-Antwort kann als Argument übergeben werden.
+  schreibt sie in `generated/regions.js` (© OpenStreetMap-Mitwirkende, ODbL). Eine
+  gespeicherte Overpass-Antwort kann als Argument übergeben werden.
+
+Das Manifest lädt beide Dateien direkt vor `content.js`; sie legen ihre Daten auf einer
+globalen Variable ab, die `content.js` übernimmt und sofort entfernt.
 - **Icons** – `node dev/build-icons.js` erzeugt `icons/*.png` aus `dev/icon/` mit Chrome im
   Headless-Modus.
 
