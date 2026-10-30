@@ -10,7 +10,9 @@ Die Erweiterung ist nicht im Chrome Web Store. Sie wird als entpackte Erweiterun
    öffnen und *Source code (zip)* herunterladen. Entpacken.
 2. `chrome://extensions` öffnen und oben rechts den **Entwicklermodus** einschalten.
 3. **Entpackte Erweiterung laden** und den entpackten Ordner wählen (der mit
-   `manifest.json`).
+   `manifest.json`). Unter Windows legt **Alle extrahieren** darin einen zweiten,
+   gleichnamigen Ordner an; den inneren wählen, sonst meldet Chrome, die Manifest-Datei
+   fehle.
 4. [openstreetmap.org](https://www.openstreetmap.org) öffnen, **Bearbeiten** (iD) klicken
    und die Seite einmal neu laden.
 
